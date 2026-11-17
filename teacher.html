@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#f7f4ec" />
+        <meta
+            name="description"
+            content="Meet the educator behind TSL Mandarin, a qualified Mandarin teacher and former IGCSE Chinese examiner based in Auckland."
+        />
+        <title>Meet Your Teacher — TSL Mandarin</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --ink: #243a31;
+                --green: #315949;
+                --cream: #f7f4ec;
+                --muted: #647266;
+                --line: #d9ded3;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background: var(--cream);
+                color: var(--ink);
+                font:
+                    16px/1.75 "DM Sans",
+                    sans-serif;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+            .shell {
+                width: min(1140px, calc(100% - 48px));
+                margin: auto;
+            }
+            .nav {
+                height: 88px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 1px solid var(--line);
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font:
+                    800 22px Manrope,
+                    sans-serif;
+                letter-spacing: -0.04em;
+            }
+            .brand-mark {
+                width: 39px;
+                height: 39px;
+                border-radius: 50%;
+                background: var(--green);
+                color: white;
+                display: grid;
+                place-items: center;
+                font:
+                    20px "KaiTi",
+                    "STKaiti",
+                    "DFKai-SB",
+                    "Noto Serif SC",
+                    serif;
+            }
+            .links {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                font-size: 14px;
+                font-weight: 700;
+            }
+            .links a:hover,
+            .back:hover {
+                color: #a96b43;
+            }
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: var(--green);
+                color: white !important;
+                padding: 12px 23px;
+                border-radius: 100px;
+                font-size: 14px;
+                font-weight: 700;
+                line-height: 1.4;
+            }
+            .pill:hover {
+                background: #1d3e30;
+            }
+            .eyebrow {
+                color: #a76d47;
+                text-transform: uppercase;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 0.18em;
+            }
+            .eyebrow:before {
+                content: "";
+                display: inline-block;
+                width: 27px;
+                height: 1px;
+                background: #a76d47;
+                vertical-align: middle;
+                margin-right: 11px;
+            }
+            h1,
+            h2,
+            h3 {
+                font-family: Manrope, sans-serif;
+                letter-spacing: -0.055em;
+                line-height: 1.15;
+            }
+            h1 {
+                font-size: clamp(47px, 5vw, 75px);
+                margin: 20px 0 24px;
+            }
+            h1 em {
+                font-style: normal;
+                color: #ae704c;
+            }
+            h2 {
+                font-size: clamp(31px, 3.7vw, 47px);
+                margin: 15px 0 22px;
+            }
+            h3 {
+                font-size: 22px;
+                margin: 13px 0;
+            }
+            .intro {
+                display: grid;
+                grid-template-columns: 1.08fr 0.92fr;
+                gap: 9%;
+                align-items: center;
+                padding: 85px 0 105px;
+            }
+            .intro p,
+            .body-copy p {
+                font-size: 17px;
+                color: var(--muted);
+                line-height: 1.95;
+            }
+            .intro p {
+                max-width: 570px;
+            }
+            .portrait {
+                height: 520px;
+                border-radius: 220px 220px 15px 15px;
+                background: #dce5d7;
+                position: relative;
+                overflow: hidden;
+                display: grid;
+                place-items: center;
+            }
+            .portrait:before {
+                content: "";
+                position: absolute;
+                width: 310px;
+                height: 310px;
+                background: #e7c19b;
+                border-radius: 50%;
+                top: 65px;
+                right: -65px;
+            }
+            .portrait:after {
+                content: "";
+                position: absolute;
+                width: 390px;
+                height: 390px;
+                border: 1px solid #ffffffaa;
+                border-radius: 50%;
+                left: -160px;
+                bottom: -100px;
+            }
+            .portrait .ch {
+                font:
+                    180px "KaiTi",
+                    "STKaiti",
+                    "DFKai-SB",
+                    "Noto Serif SC",
+                    serif;
+                color: var(--green);
+                z-index: 1;
+                transform: rotate(-6deg);
+            }
+            .portrait .vertical {
+                position: absolute;
+                bottom: 65px;
+                right: 42px;
+                writing-mode: vertical-rl;
+                letter-spacing: 0.15em;
+                color: #a56946;
+                font-size: 15px;
+                font-weight: 700;
+                z-index: 2;
+            }
+            .credentials {
+                background: #eaf0e7;
+                padding: 85px 0;
+            }
+            .cred-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+                margin-top: 35px;
+            }
+            .cred {
+                border-top: 1px solid #b8cabb;
+                padding-top: 24px;
+            }
+            .cred b {
+                display: block;
+                color: #ab704d;
+                letter-spacing: 0.15em;
+                font-size: 12px;
+                margin-bottom: 13px;
+            }
+            .cred h3 {
+                font-size: 21px;
+            }
+            .cred p {
+                color: var(--muted);
+                margin: 0;
+            }
+            .body-copy {
+                display: grid;
+                grid-template-columns: 0.85fr 1.15fr;
+                gap: 10%;
+                padding: 95px 0;
+            }
+            .personal {
+                background: #f0e9df;
+                padding: 85px 0;
+            }
+            .personal-inner {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10%;
+                align-items: center;
+            }
+            .tiles {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .tile {
+                height: 195px;
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .tile span {
+                font:
+                    95px "KaiTi",
+                    "STKaiti",
+                    "DFKai-SB",
+                    "Noto Serif SC",
+                    serif;
+            }
+            .tile small {
+                position: absolute;
+                bottom: 15px;
+                left: 20px;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 0.13em;
+                text-transform: uppercase;
+            }
+            .tile.a {
+                background: #d9e3d5;
+                color: #315949;
+            }
+            .tile.b {
+                background: #e7d2b9;
+                color: #87563c;
+            }
+            .tile.c {
+                background: #e5d2c9;
+                color: #955c4c;
+            }
+            .tile.d {
+                background: #d7e3e3;
+                color: #416a68;
+            }
+            .personal p {
+                color: #657367;
+                font-size: 17px;
+                line-height: 1.9;
+            }
+            .contact {
+                text-align: center;
+                background: var(--green);
+                color: #fff;
+                padding: 85px 25px;
+            }
+            .contact h2 {
+                max-width: 650px;
+                margin: 16px auto 22px;
+            }
+            .contact p {
+                color: #dae7dc;
+                margin: 0 auto 26px;
+                max-width: 580px;
+            }
+            .contact .pill {
+                background: #fff9ef;
+                color: var(--green) !important;
+            }
+            .foot {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                padding: 33px 0;
+                font-size: 13px;
+                color: #6d7b70;
+            }
+            .foot .brand {
+                font-size: 17px;
+                color: var(--ink);
+            }
+            .foot .brand-mark {
+                width: 30px;
+                height: 30px;
+                font-size: 15px;
+            }
+            .back {
+                display: inline-block;
+                margin: 23px 0 0;
+                font-size: 13px;
+                font-weight: 800;
+                color: #63786a;
+            }
+            @media (max-width: 800px) {
+                .shell {
+                    width: min(100% - 34px, 570px);
+                }
+                .nav {
+                    height: 75px;
+                }
+                .links {
+                    gap: 12px;
+                }
+                .links a:not(.pill) {
+                    display: none;
+                }
+                .intro,
+                .body-copy,
+                .personal-inner {
+                    grid-template-columns: 1fr;
+                    gap: 35px;
+                }
+                .intro {
+                    padding: 48px 0 65px;
+                }
+                .portrait {
+                    height: 360px;
+                    max-width: 420px;
+                }
+                .portrait .ch {
+                    font-size: 140px;
+                }
+                .cred-grid {
+                    grid-template-columns: 1fr;
+                    gap: 12px;
+                }
+                .credentials,
+                .personal {
+                    padding: 65px 0;
+                }
+                .body-copy {
+                    padding: 65px 0;
+                }
+                .foot {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                .tile {
+                    height: 150px;
+                }
+                .tile span {
+                    font-size: 75px;
+                }
+            }
+            /* Coordinated with the cheerful class-poster visual language. */
+            :root {
+                --ink: #173b4b;
+                --green: #176f89;
+                --cream: #fbfaf5;
+                --muted: #5a7480;
+                --line: #d5e5e6;
+            }
+            .brand-mark {
+                background: #1489ae;
+            }
+            .eyebrow {
+                color: #187e9d;
+            }
+            .eyebrow:before {
+                background: #187e9d;
+            }
+            h1 em {
+                color: #ff694a;
+            }
+            .portrait {
+                background: #a9dbe7;
+                border-radius: 42% 58% 43% 57% / 16% 22% 12% 20%;
+            }
+            .portrait:before {
+                background: #ffd987;
+            }
+            .portrait .ch {
+                color: #176f89;
+            }
+            .portrait .vertical {
+                color: #176f89;
+            }
+            .credentials {
+                background: #e4f3f5;
+            }
+            .cred b {
+                color: #e87757;
+            }
+            .personal {
+                background: #eef4f3;
+            }
+            .tile.a {
+                background: #b4e0ea;
+                color: #176f89;
+            }
+            .tile.b {
+                background: #fce0ba;
+                color: #ad6544;
+            }
+            .tile.c {
+                background: #ffd9d5;
+                color: #e76a61;
+            }
+            .tile.d {
+                background: #d5edf1;
+                color: #176f89;
+            }
+            .contact {
+                background: #176f89;
+            }
+            .contact .pill {
+                background: #fff9ef;
+            }
+            .pill {
+                background: #176f89;
+            }
+            .portrait {
+                isolation: isolate;
+            }
+            .portrait .teacher-image {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center bottom;
+                filter: drop-shadow(0 10px 3px #176f8911);
+            }
+            .portrait:before {
+                z-index: -1;
+            }
+            .portrait:after {
+                z-index: -1;
+            }
+            @font-face {
+                font-family: "Teacher Kai";
+                src: url("font/teacher-greeting-kai.ttf") format("truetype");
+                font-display: swap;
+            }
+            .portrait .teacher-greeting {
+                position: absolute;
+                top: 34%;
+                right: 3%;
+                width: 30%;
+                z-index: 1;
+                font:
+                    29.04px/1.65 "Teacher Kai",
+                    "KaiTi",
+                    "STKaiti",
+                    serif;
+                color: #8d774f;
+                text-align: center;
+                background: none;
+                border: 0;
+                box-shadow: none;
+            }
+            @media (max-width: 800px) {
+                .portrait {
+                    border-radius: 42% 58% 43% 57% / 16% 22% 12% 20%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="shell nav">
+            <a class="brand" href="index.html"><span class="brand-mark">文</span> TSL Mandarin</a>
+            <nav class="links" aria-label="Main navigation">
+                <a href="index.html#about">About</a><a href="index.html#classes">Classes</a
+                ><a href="index.html#reviews">Parent voices</a
+                ><a class="pill" href="mailto:tslmandarin@gmail.com?subject=TSL%20Mandarin%20Enquiry"
+                    >Get in touch ↗</a
+                >
+            </nav>
+        </header>
+        <main>
+            <div class="shell"><a class="back" href="index.html">← Back to home</a></div>
+            <section class="shell intro">
+                <div>
+                    <div class="eyebrow">Meet your teacher</div>
+                    <h1>Hello, I'm the teacher behind <em>TSL Mandarin.</em></h1>
+                    <p>
+                        I'm a professional Mandarin teacher based in Auckland, New Zealand. I graduated from Zhejiang
+                        University in Hangzhou, China, where I studied Chinese Language and Literature. With many years
+                        of experience teaching Mandarin in international schools, I enjoy helping learners from different
+                        backgrounds feel at home with a new language.
+                    </p>
+                    <p>
+                        Whether it's a child's very first “nǐ hǎo” or the moment they recognise a Chinese character, I
+                        love helping students discover what they can do.
+                    </p>
+                </div>
+                <div class="portrait">
+                    <img
+                        class="teacher-image"
+                        src="img/teacher-bubbles-orange-tee.png"
+                        alt="Personalised cartoon teacher wearing an orange T-shirt, blue jeans and white sneakers, sitting cross-legged and blowing soap bubbles"
+                    /><span class="teacher-greeting">你好！<br />我是老师 Ling。</span>
+                </div>
+            </section>
+            <section class="credentials">
+                <div class="shell">
+                    <div class="eyebrow">Professional background</div>
+                    <h2>Experience, expertise and a love of teaching.</h2>
+                    <div class="cred-grid">
+                        <article class="cred">
+                            <b>01 / UNIVERSITY & EXPERIENCE</b>
+                            <h3>Zhejiang University Graduate</h3>
+                            <p>
+                                Studied Chinese Language and Literature in Hangzhou, China, followed by many years of
+                                Chinese-language teaching experience in international schools.
+                            </p>
+                        </article>
+                        <article class="cred">
+                            <b>02 / QUALIFICATIONS</b>
+                            <h3>Professional Mandarin Educator</h3>
+                            <p>
+                                Holder of multiple education-related certifications, with experience supporting learners
+                                from diverse backgrounds.
+                            </p>
+                        </article>
+                        <article class="cred">
+                            <b>03 / ASSESSMENT</b>
+                            <h3>Former IGCSE Chinese Examiner</h3>
+                            <p>
+                                Previous experience as an examiner for IGCSE Chinese, bringing an informed understanding
+                                of language learning and assessment.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="shell body-copy">
+                <div>
+                    <div class="eyebrow">How I teach</div>
+                    <h2>A gentle beginning can lead to a lifelong curiosity.</h2>
+                </div>
+                <div>
+                    <p>
+                        I currently focus on teaching Mandarin to primary-school children who are complete beginners,
+                        especially those growing up in homes where Chinese is not spoken.
+                    </p>
+                    <p>
+                        My lessons use familiar topics, storytelling, movement, games and simple conversations to help
+                        children learn naturally. I also introduce the stories behind Chinese characters, so students
+                        begin to see language as part of a living culture.
+                    </p>
+                    <p>
+                        I believe a supportive atmosphere matters. Children need room to try, make mistakes, smile and
+                        try again — and to feel proud of every small step forward.
+                    </p>
+                </div>
+            </section>
+            <section class="personal">
+                <div class="shell personal-inner">
+                    <div>
+                        <div class="eyebrow">Beyond the classroom</div>
+                        <h2>Music, tea, coffee — and meaningful moments.</h2>
+                        <p>
+                            Outside teaching, I enjoy listening to music. I also occasionally share tea culture and
+                            pour-over coffee through workshops.
+                        </p>
+                        <p>
+                            These interests remind me of the same qualities I value in education: patience, attention,
+                            curiosity and connecting with others. They are personal interests and occasional workshops,
+                            rather than part of the regular Mandarin class programme.
+                        </p>
+                    </div>
+                    <div class="tiles" aria-label="Personal interests">
+                        <div class="tile a"><span>乐</span><small>Music</small></div>
+                        <div class="tile b"><span>茶</span><small>Tea</small></div>
+                        <div class="tile c"><span>咖</span><small>Coffee</small></div>
+                        <div class="tile d"><span>文</span><small>Culture</small></div>
+                    </div>
+                </div>
+            </section>
+            <section class="contact">
+                <div class="eyebrow" style="color: #f0c89c">Let's connect</div>
+                <h2>Every learning journey begins with a hello.</h2>
+                <p>Enquiries are welcome for the Wednesday class. Please email for more details.</p>
+                <a class="pill" href="mailto:tslmandarin@gmail.com?subject=Wednesday%20Mandarin%20Class%20Enquiry"
+                    >Email tslmandarin@gmail.com ↗</a
+                >
+            </section>
+        </main>
+        <footer class="shell foot">
+            <a class="brand" href="index.html"><span class="brand-mark">文</span> TSL Mandarin</a
+            ><span>Auckland, New Zealand · Learn Mandarin. Connect Cultures.</span
+            ><span>© <span id="year"></span> TSL Mandarin</span>
+        </footer>
+        <script>
+            document.getElementById("year").textContent = new Date().getFullYear();
+        </script>
+    </body>
+</html>
