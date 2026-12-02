@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Typing Fun · Chinese Pinyin</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b3b5c 0%, #1b6b8f 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', '幼圆', 'Yuanti SC', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 64px 64px 48px 48px;
+            padding: 24px 28px 32px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4), inset 0 2px 10px rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            width: 960px;
+            max-width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fef9e6;
+            border-radius: 100px;
+            padding: 12px 24px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.1), 0 8px 0 #b0a58b;
+            border: 2px solid #fff6d5;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .score-board {
+            background: #edcfa9;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #2d2d2d;
+            box-shadow: inset 0 -5px 0 #b38b5e, 0 5px 0 #604020;
+            letter-spacing: 2px;
+        }
+
+        .score-board span {
+            color: #9b2c2c;
+            font-size: 42px;
+            margin-left: 8px;
+        }
+
+        .timer-box {
+            background: #ffeaa7;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e3c4f;
+            box-shadow: inset 0 -5px 0 #c9a548, 0 5px 0 #6b4d1f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer-box i {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .bubble-area {
+            position: relative;
+            width: 100%;
+            min-width: 880px;
+            height: 520px;
+            background: linear-gradient(180deg, #a6d9f7 0%, #c1e7ff 70%, #e3f2fd 100%);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px #3b7a9e, 0 14px 0 #0d3b4f;
+            border: 3px solid #fff9e6;
+            margin-bottom: 8px;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #1e2b3c;
+            font-weight: bold;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), inset -5px -5px 15px rgba(0, 0, 0, 0.1), inset 5px 5px 20px rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            will-change: transform, top, left;
+            z-index: 10;
+        }
+
+        .bubble:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 18px rgba(0, 0, 0, 0.25), inset -5px -5px 15px rgba(0, 0, 0, 0.1), inset 5px 5px 20px rgba(255, 255, 255, 0.9);
+        }
+
+        .bubble .hanzi {
+            font-size: 2.2em;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .bubble .pinyin {
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 4px 16px;
+            border-radius: 50px;
+            margin-top: 4px;
+            color: #0b3b5c;
+            box-shadow: inset 0 1px 5px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        /* 拼音淡出状态 */
+        .bubble .pinyin.hidden-pinyin {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        .falling-piece {
+            position: absolute;
+            font-size: 2.4em;
+            animation: fallDown 0.9s ease-in forwards;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.9;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(400px) rotate(30deg); opacity: 0; }
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fff6e0;
+            border-radius: 60px;
+            padding: 12px 20px;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.05), 0 8px 0 #ac9f87;
+            border: 2px solid #fffbf0;
+        }
+
+        .input-area input {
+            flex: 1;
+            max-width: 480px;
+            padding: 16px 24px;
+            font-size: 28px;
+            border: none;
+            border-radius: 50px;
+            background: #ffffff;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', '幼圆', sans-serif;
+            letter-spacing: 2px;
+            text-align: center;
+            outline: 3px solid #b3d9ff;
+            transition: outline 0.2s;
+        }
+
+        .input-area input:focus {
+            outline: 4px solid #ffb347;
+        }
+
+        .message {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #fef9e6;
+            text-shadow: 3px 3px 0 #0d3b4f;
+            min-height: 48px;
+            letter-spacing: 1px;
+        }
+
+        .restart-btn {
+            background: #ffb347;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 36px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3c4f;
+            box-shadow: 0 6px 0 #a05e1a, 0 8px 16px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 10px;
+            transition: all 0.07s;
+            border: 2px solid #ffe9b5;
+        }
+
+        .restart-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #a05e1a, 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="gameContainer">
+    <div class="header">
+        <div class="score-board">Score <span id="scoreDisplay">0</span></div>
+        <div class="timer-box">⏳ <span id="timerDisplay">05:00</span></div>
+    </div>
+
+    <div class="bubble-area" id="bubbleArea">
+        <!-- 泡泡会通过JS动态生成 -->
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="pinyinInput" placeholder="Type pinyin here..." autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+    </div>
+
+    <div class="message" id="message">Click "Start / Play Again" to begin!</div>
+
+    <div class="footer">
+        <button class="restart-btn" id="startRestartBtn">Start / Play Again</button>
+    </div>
+</div>
+
+<script>
+    // ---------- 音频上下文 ----------
+    let audioCtx = null;
+
+    function getAudioContext() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    // 播放单个 "pop" 音效
+    function playPopSound() {
+        try {
+            const ctx = getAudioContext();
+            const now = ctx.currentTime;
+
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(900, now);
+            osc.frequency.exponentialRampToValueAtTime(400, now + 0.08);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.5, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+
+            const osc2 = ctx.createOscillator();
+            osc2.type = 'square';
+            osc2.frequency.setValueAtTime(1200, now);
+            osc2.frequency.exponentialRampToValueAtTime(300, now + 0.06);
+
+            const gain2 = ctx.createGain();
+            gain2.gain.setValueAtTime(0.15, now);
+            gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+            osc2.connect(gain2);
+            gain2.connect(ctx.destination);
+            osc2.start(now);
+            osc2.stop(now + 0.1);
+        } catch (e) {}
+    }
+
+    // 延迟播放 pop 音效
+    function playPopSoundAt(delaySeconds) {
+        try {
+            const ctx = getAudioContext();
+            const now = ctx.currentTime + delaySeconds;
+
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(700 + Math.random() * 600, now);
+            osc.frequency.exponentialRampToValueAtTime(200 + Math.random() * 300, now + 0.1);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        } catch (e) {}
+    }
+
+    // 丰富延长的庆祝音效 (约3秒)
+    function playCelebrationSound() {
+        try {
+            const ctx = getAudioContext();
+            const now = ctx.currentTime;
+
+            // ---- 上行庆祝旋律 C5-E5-G5-C6-E6-G6 (更丰富) ----
+            const notes = [
+                { freq: 523.25, start: 0.00, dur: 0.12 },
+                { freq: 659.25, start: 0.15, dur: 0.12 },
+                { freq: 783.99, start: 0.30, dur: 0.12 },
+                { freq: 1046.50, start: 0.45, dur: 0.15 },
+                { freq: 1318.51, start: 0.65, dur: 0.15 },
+                { freq: 1567.98, start: 0.85, dur: 0.20 },
+                { freq: 1046.50, start: 1.15, dur: 0.15 },
+                { freq: 1318.51, start: 1.35, dur: 0.15 },
+                { freq: 1567.98, start: 1.55, dur: 0.25 },
+                { freq: 2093.00, start: 1.90, dur: 0.40 }
+            ];
+
+            notes.forEach(n => {
+                const osc = ctx.createOscillator();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.22, now + n.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + n.start);
+                osc.stop(now + n.start + n.dur + 0.05);
+            });
+
+            // ---- 和弦伴奏 (C大调和弦) ----
+            const chords = [
+                { freqs: [261.63, 329.63, 392.00], start: 0.0, dur: 1.0 },   // C
+                { freqs: [293.66, 369.99, 440.00], start: 1.0, dur: 1.0 },   // Dm
+                { freqs: [329.63, 415.30, 493.88], start: 2.0, dur: 0.8 }    // E
+            ];
+            chords.forEach(chord => {
+                chord.freqs.forEach(f => {
+                    const osc = ctx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + chord.start);
+                    const gain = ctx.createGain();
+                    gain.gain.setValueAtTime(0.06, now + chord.start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + chord.start + chord.dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + chord.start);
+                    osc.stop(now + chord.start + chord.dur + 0.05);
+                });
+            });
+
+            // ---- 大量泡泡音效，分散在3秒内 ----
+            for (let i = 0; i < 18; i++) {
+                const delay = 0.2 + i * 0.14 + Math.random() * 0.05;
+                const baseFreq = 600 + Math.random() * 1200;
+                const osc = ctx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq, now + delay);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.3, now + delay + 0.1);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.2 + Math.random() * 0.15, now + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.13);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + delay);
+                osc.stop(now + delay + 0.16);
+            }
+
+            // ---- 最后一个大泡泡音效 ----
+            const finalOsc = ctx.createOscillator();
+            finalOsc.type = 'sine';
+            finalOsc.frequency.setValueAtTime(1800, now + 2.6);
+            finalOsc.frequency.exponentialRampToValueAtTime(400, now + 2.6 + 0.3);
+            const finalGain = ctx.createGain();
+            finalGain.gain.setValueAtTime(0.5, now + 2.6);
+            finalGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6 + 0.4);
+            finalOsc.connect(finalGain);
+            finalGain.connect(ctx.destination);
+            finalOsc.start(now + 2.6);
+            finalOsc.stop(now + 3.1);
+
+        } catch (e) {}
+    }
+
+    // ---------- 游戏配置 ----------
+    const WORDS = [
+        { hanzi: '香蕉', pinyin: 'xiāngjiāo', pinyinPlain: 'xiangjiao', english: 'banana' },
+        { hanzi: '水果', pinyin: 'shuǐguǒ', pinyinPlain: 'shuiguo', english: 'fruit' },
+        { hanzi: '葡萄', pinyin: 'pútáo', pinyinPlain: 'putao', english: 'grape' },
+        { hanzi: '爱', pinyin: 'ài', pinyinPlain: 'ai', english: 'love' },
+        { hanzi: '好吃', pinyin: 'hǎochī', pinyinPlain: 'haochi', english: 'yummy' },
+        { hanzi: '喜欢', pinyin: 'xǐhuān', pinyinPlain: 'xihuan', english: 'like' },
+        { hanzi: '草莓', pinyin: 'cǎoméi', pinyinPlain: 'caomei', english: 'strawberry' },
+        { hanzi: '橘子', pinyin: 'júzi', pinyinPlain: 'juzi', english: 'mandarin' },
+        { hanzi: '西瓜', pinyin: 'xīguā', pinyinPlain: 'xigua', english: 'watermelon' },
+        { hanzi: '苹果', pinyin: 'píngguǒ', pinyinPlain: 'pingguo', english: 'apple' }
+    ];
+
+    const GAME_DURATION = 300;
+    const POINTS_PER_CORRECT = 10;
+    const FADE_START_TIME = 60;
+
+    // ---------- 状态 ----------
+    let score = 0;
+    let timeLeft = GAME_DURATION;
+    let timerInterval = null;
+    let gameActive = false;
+    let bubbleInterval = null;
+    let currentBubbles = [];
+    let pinyinFadeTriggered = false;
+
+    // DOM 元素
+    const bubbleArea = document.getElementById('bubbleArea');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const pinyinInput = document.getElementById('pinyinInput');
+    const messageEl = document.getElementById('message');
+    const startRestartBtn = document.getElementById('startRestartBtn');
+
+    // ---------- 辅助函数 ----------
+    function formatTime(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function updateScoreUI() {
+        scoreDisplay.innerText = score;
+    }
+
+    function updateTimerUI() {
+        timerDisplay.innerText = formatTime(timeLeft);
+    }
+
+    // ---------- 拼音淡出逻辑 ----------
+    function fadeOutAllPinyin() {
+        if (pinyinFadeTriggered) return;
+        pinyinFadeTriggered = true;
+
+        messageEl.innerText = '⏳ Last minute! Pinyin fades away — recognize the characters!';
+
+        currentBubbles.forEach(b => {
+            const pinyinEl = b.element.querySelector('.pinyin');
+            if (pinyinEl) {
+                pinyinEl.classList.add('hidden-pinyin');
+            }
+        });
+
+        bubbleArea.classList.add('fade-pinyin-mode');
+    }
+
+    // ---------- 泡泡间距逻辑 ----------
+    const MIN_DISTANCE = 160;
+
+    function getRandomPositionWithSpacing(size) {
+        let areaWidth = bubbleArea.clientWidth;
+        let areaHeight = bubbleArea.clientHeight;
+        if (areaWidth <= 0) areaWidth = 880;
+        if (areaHeight <= 0) areaHeight = 520;
+
+        const margin = 16;
+        const maxLeft = Math.max(margin, areaWidth - size - margin);
+        const maxTop = Math.max(margin, areaHeight - size - margin);
+
+        let bestLeft = margin;
+        let bestTop = margin;
+        let bestMinDistance = -1;
+
+        for (let attempt = 0; attempt < 120; attempt++) {
+            const left = Math.floor(Math.random() * (maxLeft - margin + 1)) + margin;
+            const top = Math.floor(Math.random() * (maxTop - margin + 1)) + margin;
+
+            let minDist = Infinity;
+            for (let b of currentBubbles) {
+                const cx1 = left + size / 2;
+                const cy1 = top + size / 2;
+                const cx2 = b.left + b.size / 2;
+                const cy2 = b.top + b.size / 2;
+                const dist = Math.hypot(cx1 - cx2, cy1 - cy2);
+                if (dist < minDist) minDist = dist;
+            }
+
+            if (minDist === Infinity) {
+                return { left, top };
+            }
+
+            if (minDist >= MIN_DISTANCE) {
+                return { left, top };
+            }
+
+            if (minDist > bestMinDistance) {
+                bestMinDistance = minDist;
+                bestLeft = left;
+                bestTop = top;
+            }
+        }
+
+        return { left: bestLeft, top: bestTop };
+    }
+
+    function createBubbleElement(word, size) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.backgroundColor = getRandomBubbleColor();
+        bubble.style.position = 'absolute';
+
+        const hanziSpan = document.createElement('div');
+        hanziSpan.className = 'hanzi';
+        hanziSpan.innerText = word.hanzi;
+        const pinyinSpan = document.createElement('div');
+        pinyinSpan.className = 'pinyin';
+        pinyinSpan.innerText = word.pinyin;
+
+        if (pinyinFadeTriggered) {
+            pinyinSpan.classList.add('hidden-pinyin');
+        }
+
+        bubble.appendChild(hanziSpan);
+        bubble.appendChild(pinyinSpan);
+
+        return bubble;
+    }
+
+    function getRandomBubbleColor() {
+        const colors = [
+            'radial-gradient(circle at 30% 30%, #ffe6b0, #f9c74f)',
+            'radial-gradient(circle at 30% 30%, #b6e2f0, #6eb5d6)',
+            'radial-gradient(circle at 30% 30%, #fbc4d4, #f28b9c)',
+            'radial-gradient(circle at 30% 30%, #c5e0b4, #8fc97c)',
+            'radial-gradient(circle at 30% 30%, #e3d0ff, #b79ced)',
+            'radial-gradient(circle at 30% 30%, #ffe0a3, #f7b05e)'
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function popBubble(bubbleId, playSound = true) {
+        const index = currentBubbles.findIndex(b => b.id === bubbleId);
+        if (index === -1) return false;
+        const bubbleData = currentBubbles[index];
+        const elem = bubbleData.element;
+
+        if (playSound) {
+            playPopSound();
+        }
+
+        const rect = elem.getBoundingClientRect();
+        const areaRect = bubbleArea.getBoundingClientRect();
+        const fallPiece = document.createElement('div');
+        fallPiece.className = 'falling-piece';
+        fallPiece.innerText = bubbleData.hanzi;
+        fallPiece.style.left = (rect.left - areaRect.left) + 'px';
+        fallPiece.style.top = (rect.top - areaRect.top) + 'px';
+        bubbleArea.appendChild(fallPiece);
+
+        setTimeout(() => {
+            if (fallPiece.parentNode) fallPiece.remove();
+        }, 900);
+
+        elem.remove();
+        currentBubbles.splice(index, 1);
+        return true;
+    }
+
+    function checkAndPop(inputPinyin) {
+        if (!gameActive) return false;
+        const trimmed = inputPinyin.trim().toLowerCase();
+        if (trimmed === '') return false;
+
+        const matchedIndex = currentBubbles.findIndex(b => b.pinyinPlain === trimmed);
+        if (matchedIndex !== -1) {
+            const bubbleData = currentBubbles[matchedIndex];
+            score += POINTS_PER_CORRECT;
+            updateScoreUI();
+            popBubble(bubbleData.id);
+            messageEl.innerText = `✔ Correct! +${POINTS_PER_CORRECT} points!`;
+
+            pinyinInput.value = '';
+            pinyinInput.focus();
+            return true;
+        } else {
+            messageEl.innerText = `❌ No bubble found for "${inputPinyin}". Try again!`;
+            pinyinInput.value = '';
+            pinyinInput.focus();
+            return false;
+        }
+    }
+
+    function spawnBubble() {
+        if (!gameActive) return;
+        if (currentBubbles.length >= 8) return;
+
+        const word = WORDS[Math.floor(Math.random() * WORDS.length)];
+        const size = Math.floor(Math.random() * 40) + 100;
+        const { left, top } = getRandomPositionWithSpacing(size);
+
+        const bubbleEl = createBubbleElement(word, size);
+        bubbleEl.style.left = left + 'px';
+        bubbleEl.style.top = top + 'px';
+        bubbleArea.appendChild(bubbleEl);
+
+        const bubbleId = Date.now() + Math.random() + Math.random();
+        currentBubbles.push({
+            id: bubbleId,
+            hanzi: word.hanzi,
+            pinyin: word.pinyin,
+            pinyinPlain: word.pinyinPlain,
+            english: word.english,
+            element: bubbleEl,
+            left, top, size
+        });
+
+        bubbleEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            messageEl.innerText = `💡 ${word.hanzi}  |  pinyin: ${word.pinyin}  |  English: ${word.english}`;
+        });
+    }
+
+    function startBubbleSpawning() {
+        if (bubbleInterval) clearInterval(bubbleInterval);
+        spawnBubble();
+        spawnBubble();
+        spawnBubble();
+        bubbleInterval = setInterval(() => {
+            spawnBubble();
+        }, 2000);
+    }
+
+    function stopAllIntervals() {
+        if (timerInterval) clearInterval(timerInterval);
+        if (bubbleInterval) clearInterval(bubbleInterval);
+        timerInterval = null;
+        bubbleInterval = null;
+    }
+
+    function clearAllBubbles() {
+        currentBubbles.forEach(b => {
+            if (b.element && b.element.parentNode) b.element.remove();
+        });
+        currentBubbles = [];
+        document.querySelectorAll('.falling-piece').forEach(el => el.remove());
+        bubbleArea.classList.remove('fade-pinyin-mode');
+    }
+
+    function resetGameState() {
+        stopAllIntervals();
+        gameActive = false;
+        clearAllBubbles();
+        score = 0;
+        timeLeft = GAME_DURATION;
+        pinyinFadeTriggered = false;
+        updateScoreUI();
+        updateTimerUI();
+        pinyinInput.value = '';
+        pinyinInput.disabled = true;
+        messageEl.innerText = 'Click "Start / Play Again" to begin!';
+    }
+
+    // 结束游戏：泡泡全部pop + 音效 + 结束语
+    function endGame(reason) {
+        if (!gameActive) return;
+        gameActive = false;
+        stopAllIntervals();
+        pinyinInput.disabled = true;
+
+        if (reason === 'timeout') {
+            // 播放延长的丰富庆祝音效
+            playCelebrationSound();
+
+            // 让所有泡泡依次pop (每150ms一个，配合泡泡音效)
+            const bubblesToPop = [...currentBubbles];
+            bubblesToPop.forEach((bubble, i) => {
+                setTimeout(() => {
+                    if (bubble.element && bubble.element.parentNode) {
+                        // 播放pop音效
+                        playPopSoundAt(0);
+                        // 触发掉落碎片
+                        const elem = bubble.element;
+                        const rect = elem.getBoundingClientRect();
+                        const areaRect = bubbleArea.getBoundingClientRect();
+                        const fallPiece = document.createElement('div');
+                        fallPiece.className = 'falling-piece';
+                        fallPiece.innerText = bubble.hanzi;
+                        fallPiece.style.left = (rect.left - areaRect.left) + 'px';
+                        fallPiece.style.top = (rect.top - areaRect.top) + 'px';
+                        bubbleArea.appendChild(fallPiece);
+                        setTimeout(() => {
+                            if (fallPiece.parentNode) fallPiece.remove();
+                        }, 900);
+                        elem.remove();
+                    }
+                }, i * 150);
+            });
+
+            // 清空 currentBubbles 数组
+            currentBubbles = [];
+
+            // 根据分数显示结束语
+            const endMessage = score >= 100
+                ? `🌟 Well done! You scored ${score} points! Amazing! 🌟`
+                : `💪 Keep it up! You scored ${score} points! Try again to get 100! 💪`;
+
+            messageEl.innerText = endMessage;
+        }
+    }
+
+    function startGame() {
+        stopAllIntervals();
+        clearAllBubbles();
+        score = 0;
+        timeLeft = GAME_DURATION;
+        pinyinFadeTriggered = false;
+        updateScoreUI();
+        updateTimerUI();
+
+        gameActive = true;
+        pinyinInput.disabled = false;
+        pinyinInput.value = '';
+        pinyinInput.focus();
+
+        messageEl.innerText = '💪 Type the pinyin (no tone marks needed) and press Enter!';
+
+        requestAnimationFrame(() => {
+            if (!gameActive) return;
+            startBubbleSpawning();
+        });
+
+        timerInterval = setInterval(() => {
+            if (!gameActive) return;
+            timeLeft -= 1;
+            updateTimerUI();
+
+            if (timeLeft <= FADE_START_TIME && !pinyinFadeTriggered) {
+                fadeOutAllPinyin();
+            }
+
+            if (timeLeft <= 0) {
+                timeLeft = 0;
+                updateTimerUI();
+                endGame('timeout');
+            }
+        }, 1000);
+    }
+
+    // ---------- 事件绑定 ----------
+    pinyinInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (!gameActive) {
+                messageEl.innerText = '⏸️ Game not started. Please click "Start / Play Again".';
+                return;
+            }
+            const inputVal = pinyinInput.value;
+            if (inputVal.trim() === '') {
+                messageEl.innerText = '✏️ Type pinyin to pop a bubble!';
+                return;
+            }
+            checkAndPop(inputVal);
+        }
+    });
+
+    startRestartBtn.addEventListener('click', () => {
+        if (gameActive) {
+            gameActive = false;
+            stopAllIntervals();
+        }
+        resetGameState();
+        startGame();
+    });
+
+    window.addEventListener('load', () => {
+        resetGameState();
+        setTimeout(() => {
+            startGame();
+        }, 200);
+    });
+
+    pinyinInput.addEventListener('paste', (e) => e.preventDefault());
+
+    // 初始 UI
+    updateScoreUI();
+    updateTimerUI();
+</script>
+</body>
+</html>
